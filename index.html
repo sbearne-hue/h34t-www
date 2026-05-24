@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>h34t.com: Fractional IT Leadership</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #11111a;
+    --surface2: #181825;
+    --border: rgba(255,255,255,0.07);
+    --text: #e8e8f0;
+    --muted: #8888a0;
+    --accent: #7eb8d4;
+    --accent2: #a8cfe0;
+    --accent-glow: rgba(126,184,212,0.08);
+  }
+  [data-theme="light"] {
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --surface2: #eef1f5;
+    --border: rgba(0,0,0,0.08);
+    --text: #12121e;
+    --muted: #6a6a80;
+    --accent: #2a7fa8;
+    --accent2: #1a6080;
+    --accent-glow: rgba(42,127,168,0.06);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent2); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+  [data-theme="light"] nav { background: rgba(244,246,248,0.88); }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a {
+    font-size: 0.875rem;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .theme-toggle {
+    background: none; border: 1px solid var(--border);
+    border-radius: 50%; width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--muted); font-size: 1rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 8rem 2.5rem 5rem;
+    max-width: 900px; margin: 0 auto;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 4.8rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    transition: background 0.2s, color 0.2s;
+  }
+  .hero-cta:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .hero-rule {
+    position: absolute; right: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 1px; height: 40%;
+    background: linear-gradient(to bottom, transparent, var(--border), transparent);
+    display: none;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 2.5rem; max-width: 900px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-bottom: 1.5rem;
+    line-height: 1.15;
+  }
+  .divider {
+    width: 100%; height: 1px;
+    background: var(--border);
+    max-width: 900px; margin: 0 auto;
+  }
+
+  /* ABOUT */
+  .about-body {
+    font-size: 1.08rem;
+    color: var(--muted);
+    line-height: 1.85;
+    max-width: 680px;
+  }
+  .about-body strong { color: var(--text); font-weight: 500; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 2rem;
+  }
+  .service-card {
+    background: var(--surface);
+    padding: 1.75rem;
+    transition: background 0.2s;
+  }
+  .service-card:hover { background: var(--surface2); }
+  .service-icon {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: var(--accent);
+  }
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    color: var(--text);
+  }
+  .service-desc {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* CONTACT */
+  .contact-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2.5rem;
+    max-width: 560px;
+    margin-top: 2rem;
+  }
+  .contact-intro {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    line-height: 1.75;
+  }
+  .contact-email-btn {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.9rem 2rem;
+    background: var(--accent-glow);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    color: var(--accent);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .contact-email-btn:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .contact-note {
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links a:not(:last-child) { display: none; }
+    section, .hero { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .contact-wrap { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">h<span>3</span>4t</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" id="theme-btn">☀️</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <p class="hero-eyebrow">Fractional IT Leadership</p>
+  <h1>Enterprise expertise.<br /><em>Built for builders.</em></h1>
+  <p class="hero-sub">22 years of IT leadership, available to the companies that need it most, without the overhead of a full-time hire.</p>
+  <a href="#contact" class="hero-cta">Let's talk →</a>
+</div>
+
+<div class="divider"></div>
+
+<section id="about">
+  <p class="section-label">About</p>
+  <h2>The team behind the curtain.</h2>
+  <p class="about-body">
+    We work with <strong>startups and small businesses</strong> who are moving fast and can't yet afford a full in-house IT function, or simply don't need one. What they do need is someone who has done this before. We bring <strong>two decades of hands-on experience</strong> across cloud infrastructure, security, productivity platforms, and systems engineering to fill that gap on a project or fractional basis.
+    <br /><br />
+    No fluff. No bloated retainers. Just the right expertise, when you need it.
+  </p>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">22+</div><div class="stat-label">Years in IT</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Cloud platforms</div></div>
+    <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Problems solved</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="services">
+  <p class="section-label">Services</p>
+  <h2>Where we show up.</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">☁️</div>
+      <div class="service-title">Cloud Infrastructure</div>
+      <div class="service-desc">AWS, Azure, GCP: architecture, migration, cost optimisation, and day-to-day management tailored to your scale.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔒</div>
+      <div class="service-title">Security Programs</div>
+      <div class="service-desc">Risk assessments, compliance readiness, policy frameworks, and security posture for teams that don't have a CISO.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🗂️</div>
+      <div class="service-title">Productivity Platforms</div>
+      <div class="service-desc">Google Workspace and Microsoft 365 setup, migration, governance, and ongoing administration done right.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌐</div>
+      <div class="service-title">Networking & Systems</div>
+      <div class="service-desc">Network design, system engineering, and infrastructure that holds up as your team grows.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧩</div>
+      <div class="service-title">Fractional IT Leadership</div>
+      <div class="service-desc">Part-time CTO or IT Director function: strategic oversight, vendor management, and team mentoring without the full-time cost.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚀</div>
+      <div class="service-title">Project Delivery</div>
+      <div class="service-desc">Scoped engagements for specific initiatives: onboarding infrastructure, office builds, platform rollouts.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <h2>Ready when you are.</h2>
+  <div class="contact-wrap">
+    <p class="contact-intro">
+      If you're figuring out whether we're a fit, just reach out. No sales process, no commitment. We'll have a straight conversation about what you need.
+    </p>
+    <button class="contact-email-btn" onclick="revealEmail(this)" aria-label="Reveal email address">
+      ✉ &nbsp;Send us a message
+    </button>
+    <p class="contact-note" id="email-note"></p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 h34t.com &nbsp;·&nbsp; All rights reserved</p>
+</footer>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('theme-btn').textContent = isDark ? '🌙' : '☀️';
+  }
+
+  function revealEmail(btn) {
+    const parts = ['letstalk', '@', 'h34t', '.', 'com'];
+    const email = parts.join('');
+    window.location.href = 'mailto:' + email;
+    document.getElementById('email-note').textContent = email;
+  }
+</script>
+</body>
+</html>
